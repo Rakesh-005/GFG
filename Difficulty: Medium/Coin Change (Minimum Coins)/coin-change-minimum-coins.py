@@ -1,40 +1,23 @@
 class Solution:
-	 def minCoins(self, coins, target):
-        # code here
-        def f(ind, target):
-            if target == 0:
-                return 0
-            if ind >= n:
-                return float('inf')
-            if dp[ind][target] != -1:
-                return dp[ind][target]
-            p1 = float('inf')
-            if target >= coins[ind]:
-                p1 = 1 + f(ind, target - coins[ind])
-            p2 = f(ind + 1, target)
-            dp[ind][target] = min(p1, p2)
-            return min(p1, p2)
-        
-        n = len(coins)
-        coins.sort()
-        dp = [[-1]*(target+1) for _ in range(n)]
-        return f(0, target) if f(0, target) != float('inf') else -1
+    def minCoins(self, coins: list[int], sum: int) -> int:
 
-#{ 
- # Driver Code Starts
-#Initial Template for Python 3
-#Position this line where user code will be pasted.
-#Initial Template for Python 3
+        # coins = [c_1, c_2, ..., c_n]
+        # f(i,k) = minimum number of coins from [c_1, ..., c_i] that add up to k
+        # recursive relation: f(i,k) = min(f(i+1,k), 1 + f(i,k-c_i))
+        # base cases: f(i,0) = 0, f(n+1,k) = inf, f(i,k) = inf for k < 0
+        # want to find f(1,sum)
+        # optimized bottom-up approach
 
-if __name__ == "__main__":
-    t = int(input())
-    while t > 0:
-        k = int(input())
-        arr = list(map(int, input().split()))
-        ob = Solution()
-        res = ob.minCoins(arr, k)
-        print(res)
-        print("~")
-        t -= 1
+        from math import inf
 
-# } Driver Code Ends
+        # initialization
+        dp = [0] + [inf] * sum
+
+        for c in coins:
+            for k in range(1, sum+1):
+                if k-c >= 0:
+                    dp[k] = min(dp[k], 1 + dp[k-c])
+
+        res = dp[sum]
+
+        return res if res != inf else -1
