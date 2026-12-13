@@ -18,15 +18,3 @@ class Solution:
 
 
 
-#{ 
- # Driver Code Starts
-# Initial Template for Python 3
-
-t = int(input())  # number of test cases
-for _ in range(t):
-    arr = list(map(int, input().split()))  # input array
-    s = Solution().matrixMultiplication(arr)  # find the missing number
-    print(s)  # print the result
-    print("~")
-
-# } Driver Code Ends
