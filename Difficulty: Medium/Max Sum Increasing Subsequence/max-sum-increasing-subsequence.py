@@ -1,9 +1,9 @@
 #User function Template for python3
 class Solution:
-	def maxSumIS(self, arr):
-		# code here
-		n=len(arr)
-		dp, ans = arr[:], arr[0]
+    def maxSumIS(self, arr):
+        # code here
+        n=len(arr)
+        dp, ans = arr[:], arr[0]
         
         for i in range(1, n):
             for j in range(i):
